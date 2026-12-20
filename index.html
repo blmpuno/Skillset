@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bianca Puno | Social Media Manager and Designer</title>
+<meta name="description" content="Portfolio of Bianca Puno, an IT student, social media manager, designer, and travel support specialist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --paper: #fdfbf7;
+    --oat: #f3ebdf;
+    --sand: #e3d4bd;
+    --latte: #b99a75;
+    --mocha: #6e5640;
+    --ink: #3f3328;
+    --radius-m: 20px;
+    --radius-l: 32px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 1.05rem;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 500; line-height: 1.15; color: var(--ink); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--latte); outline-offset: 3px; border-radius: 6px; }
+
+  /* flight path progress */
+  .flightpath { position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 50; pointer-events: none; }
+  .flightpath::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; border-top: 2px dashed var(--sand); }
+  .plane { position: absolute; top: 3px; left: 0; font-size: 22px; transform: translateX(-50%); transition: left .12s linear; filter: grayscale(1) sepia(.5); }
+
+  nav {
+    position: sticky; top: 34px; z-index: 40;
+    display: flex; gap: .3rem; justify-content: center; flex-wrap: wrap;
+    padding: .6rem 1rem;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  nav a {
+    text-decoration: none; font-weight: 700; font-size: .95rem;
+    padding: .4rem .9rem; border-radius: 999px; color: var(--mocha);
+    transition: background .2s, transform .2s;
+  }
+  nav a:hover { background: var(--oat); transform: translateY(-2px); }
+  section[id] { scroll-margin-top: 84px; }
+  @media (max-width: 700px) {
+    /* one swipeable row instead of three wrapped rows, so the sticky menu stays slim */
+    nav { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: .5rem .75rem; -webkit-overflow-scrolling: touch; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { flex: 0 0 auto; white-space: nowrap; }
+    section[id] { scroll-margin-top: 70px; }
+    .fact { flex: 1 1 100%; }
+  }
+
+  section { padding: 4.5rem 1.25rem; max-width: 960px; margin: 0 auto; }
+  section h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 1.5rem; }
+  .sub { margin: -0.8rem 0 1.5rem; color: var(--mocha); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr; gap: 2rem; justify-items: center; text-align: center; padding-top: 3rem; }
+  @media (min-width: 760px) { .hero { grid-template-columns: 1.2fr 1fr; text-align: left; justify-items: stretch; align-items: center; } }
+  .hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: .6rem; }
+  .role { font-family: "Fredoka", sans-serif; font-size: 1.35rem; color: var(--mocha); min-height: 2em; }
+  .role .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--mocha); margin-left: 3px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .intro { margin: 1rem 0 1.6rem; max-width: 36ch; }
+  @media (max-width: 759px) { .intro { margin-inline: auto; } }
+  .btn {
+    display: inline-block; font-family: "Fredoka", sans-serif; font-size: 1.05rem; font-weight: 500;
+    background: var(--ink); color: var(--paper); text-decoration: none;
+    padding: .8rem 1.5rem; border-radius: 999px; border: 0; cursor: pointer;
+    box-shadow: 0 5px 0 var(--mocha); transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--mocha); }
+  .btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--mocha); }
+  .btn.ghost { background: var(--white); color: var(--ink); box-shadow: 0 5px 0 var(--sand); border: 2px solid var(--sand); margin-left: .5rem; }
+  .btn.ghost:hover { box-shadow: 0 3px 0 var(--sand); }
+  @media (max-width: 420px) { .btn.ghost { margin: .8rem 0 0; } }
+
+  /* mascot */
+  .mascot-wrap { position: relative; display: grid; place-items: center; padding: 2.4rem 1rem 1rem; }
+  .mascot-wrap::before {
+    content: ""; position: absolute; inset: 8% 6%; background: var(--oat);
+    border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%; z-index: 0;
+  }
+  .mascot { position: relative; z-index: 1; width: min(280px, 74vw); cursor: pointer; background: none; border: 0; transition: transform .25s; }
+  .mascot:hover { transform: rotate(-4deg) scale(1.04); }
+  .mascot.hop { animation: hop .6s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes hop { 0% { transform: translateY(0) } 35% { transform: translateY(-34px) rotate(5deg) } 100% { transform: translateY(0) } }
+  .bubble {
+    position: absolute; z-index: 2; top: 0; left: 50%; transform: translateX(-50%) scale(.9);
+    background: var(--white); border: 2px solid var(--sand); border-radius: 18px;
+    padding: .5rem .9rem; font-weight: 700; font-size: .95rem; color: var(--mocha);
+    width: max-content; max-width: 90%; text-align: center;
+    opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
+  }
+  .bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  .bubble::after {
+    content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; background: var(--white);
+    border-right: 2px solid var(--sand); border-bottom: 2px solid var(--sand); transform: translateX(-50%) rotate(45deg);
+  }
+  .hint { grid-column: 1 / -1; text-align: center; font-size: .9rem; color: var(--latte); }
+
+  /* about */
+  .about { display: grid; gap: 1.5rem; }
+  .about p { max-width: 62ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .5rem; }
+  .fact {
+    background: var(--white); border: 2px solid var(--oat); border-radius: var(--radius-m);
+    padding: .9rem 1.2rem; min-width: 150px; cursor: default; transition: transform .2s, border-color .2s;
+  }
+  .fact:hover { transform: rotate(-2deg) translateY(-3px); border-color: var(--sand); }
+  .fact strong { display: block; font-family: "Fredoka", sans-serif; font-size: 1.5rem; font-weight: 500; }
+  .fact span { font-size: .9rem; color: var(--mocha); }
+
+  /* award */
+  .award {
+    margin-top: 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: center;
+    background: var(--oat); border-radius: var(--radius-l); padding: 1.6rem; position: relative; overflow: hidden;
+  }
+  .award .trophy {
+    width: 76px; height: 76px; border-radius: 50%; background: var(--white); display: grid; place-items: center;
+    font-size: 2.4rem; cursor: pointer; border: 0; transition: transform .3s cubic-bezier(.3,1.8,.5,1);
+  }
+  .award .trophy:hover { transform: rotate(-12deg) scale(1.12); }
+  .award .trophy.spin { animation: spin .7s ease; }
+  @keyframes spin { to { transform: rotate(360deg) scale(1.1); } }
+  .award h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+  .award .meta { color: var(--mocha); font-weight: 600; font-size: .95rem; margin-bottom: .5rem; }
+  .award p { max-width: 58ch; }
+  @media (max-width: 520px) { .award { grid-template-columns: 1fr; } }
+
+  /* passes (experience and education) */
+  .passes { display: grid; gap: 1.1rem; }
+  .pass {
+    position: relative; text-align: left; width: 100%; font: inherit; color: inherit; cursor: pointer;
+    background: var(--white); border: 2px solid var(--oat); border-radius: var(--radius-l);
+    padding: 1.2rem 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: center;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .pass::before, .pass::after {
+    content: ""; position: absolute; width: 22px; height: 22px; background: var(--paper);
+    border: 2px solid var(--oat); border-radius: 50%; top: 50%; margin-top: -11px; transition: border-color .2s;
+  }
+  .pass::before { left: -12px; clip-path: inset(0 0 0 50%); }
+  .pass::after { right: -12px; clip-path: inset(0 50% 0 0); }
+  .pass:hover { border-color: var(--sand); box-shadow: 0 8px 0 var(--oat); }
+  .pass:hover::before, .pass:hover::after { border-color: var(--sand); }
+  .pass .years { font-family: "Fredoka", sans-serif; color: var(--latte); font-size: 1rem; }
+  .pass .title { font-family: "Fredoka", sans-serif; font-size: 1.35rem; line-height: 1.2; }
+  .pass .where { color: var(--mocha); font-weight: 600; }
+  .pass .toggle {
+    grid-row: 1 / span 3; grid-column: 2; width: 42px; height: 42px; border-radius: 50%;
+    background: var(--oat); display: grid; place-items: center; font-family: "Fredoka", sans-serif; font-size: 1.5rem; color: var(--mocha);
+    transition: transform .3s, background .2s;
+  }
+  .pass[aria-expanded="true"] .toggle { transform: rotate(45deg); background: var(--sand); }
+  .pass .detail { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .pass[aria-expanded="true"] .detail { grid-template-rows: 1fr; }
+  .pass .detail > .inner { overflow: hidden; display: block; }
+  .pass .txt { display: block; padding-top: .9rem; margin-top: .9rem; border-top: 2px dashed var(--oat); max-width: 60ch; }
+  .stamp {
+    position: absolute; right: 70px; top: 10px; font-family: "Fredoka", sans-serif; font-size: .85rem; color: var(--latte);
+    border: 2px solid var(--latte); border-radius: 10px; padding: .1rem .5rem; transform: rotate(-9deg) scale(1.6); opacity: 0;
+    transition: opacity .2s, transform .25s cubic-bezier(.3,1.8,.5,1);
+  }
+  .pass[aria-expanded="true"] .stamp { opacity: .85; transform: rotate(-9deg) scale(1); }
+  @media (max-width: 520px) { .stamp { display: none; } }
+
+  /* certificate stamps */
+  .stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+  .cert {
+    font-family: "Fredoka", sans-serif; font-size: 1rem; line-height: 1.2; color: var(--mocha); cursor: pointer;
+    background: var(--white); border: 3px dashed var(--sand); border-radius: 50% / 42%;
+    min-height: 110px; padding: 1rem 1.1rem; display: grid; place-items: center; text-align: center;
+    transition: transform .25s cubic-bezier(.3,1.8,.5,1), background .2s, border-color .2s;
+  }
+  .cert:nth-child(odd) { transform: rotate(-3deg); }
+  .cert:nth-child(even) { transform: rotate(3deg); }
+  .cert:hover { transform: rotate(0) scale(1.07); border-color: var(--latte); }
+  .cert.on { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: rotate(0) scale(1.03); }
+  .note {
+    margin-top: 1.4rem; min-height: 3.4em; background: var(--white); border: 2px dashed var(--sand);
+    border-radius: var(--radius-m); padding: .9rem 1.2rem; color: var(--mocha); max-width: 62ch;
+  }
+  .note b { color: var(--ink); font-family: "Fredoka", sans-serif; font-weight: 500; }
+
+  /* skills */
+  .chips { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .chip {
+    font-family: "Fredoka", sans-serif; font-size: 1.05rem; font-weight: 400; color: var(--ink);
+    background: var(--oat); border: 2px solid transparent; padding: .55rem 1.1rem; border-radius: 999px; cursor: pointer;
+    transition: transform .2s cubic-bezier(.3,1.8,.5,1), background .2s;
+  }
+  .chip:hover { transform: translateY(-4px) rotate(-2deg); background: var(--sand); }
+  .chip.on { background: var(--ink); color: var(--paper); }
+
+  /* contact */
+  .contact { text-align: center; }
+  .contact-card { background: var(--oat); border-radius: var(--radius-l); padding: 3rem 1.5rem; }
+  .contact-card p { max-width: 44ch; margin: 0 auto 1.6rem; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem .2rem; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 30px); opacity: 0;
+    background: var(--ink); color: var(--paper); padding: .7rem 1.2rem; border-radius: 999px;
+    font-weight: 700; transition: all .3s; z-index: 60; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  footer { text-align: center; padding: 2rem 1rem 3rem; color: var(--latte); font-size: .95rem; }
+
+  /* sparkles */
+  .spark { position: fixed; z-index: 70; pointer-events: none; color: var(--latte); font-size: 18px; animation: pop .8s ease-out forwards; }
+  @keyframes pop {
+    from { opacity: 1; transform: translate(0,0) scale(.6) rotate(0); }
+    to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(120deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flightpath" aria-hidden="true"><span class="plane" id="plane">✈️</span></div>
+
+<nav aria-label="Main">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#certificates">Certificates</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section class="hero" id="home">
+    <div>
+      <h1>Hi, I'm Bianca!</h1>
+      <p class="role" aria-live="polite"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      <p class="intro">Creativity meets digital systems. I design, manage socials, and build my tech skills one project at a time.</p>
+      <a class="btn" href="#experience">See my journey</a>
+      <a class="btn ghost" href="#contact">Say hello</a>
+    </div>
+
+    <div class="mascot-wrap">
+      <div class="bubble" id="bubble" role="status">Hello, world!</div>
+      <button class="mascot" id="mascot" aria-label="Tap the laptop for a fun message">
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="110" cy="188" rx="84" ry="8" fill="#e3d4bd"/>
+          <rect x="28" y="22" width="164" height="126" rx="18" fill="#f3ebdf" stroke="#6e5640" stroke-width="6"/>
+          <rect x="42" y="36" width="136" height="98" rx="10" fill="#ffffff"/>
+          <circle cx="88" cy="88" r="13" fill="#fdfbf7" stroke="#e3d4bd" stroke-width="3"/>
+          <circle cx="132" cy="88" r="13" fill="#fdfbf7" stroke="#e3d4bd" stroke-width="3"/>
+          <circle id="pupilL" cx="88" cy="88" r="6.5" fill="#3f3328"/>
+          <circle id="pupilR" cx="132" cy="88" r="6.5" fill="#3f3328"/>
+          <ellipse cx="62" cy="108" rx="9" ry="6" fill="#e3d4bd"/>
+          <ellipse cx="158" cy="108" rx="9" ry="6" fill="#e3d4bd"/>
+          <path d="M98 108 q12 12 24 0" fill="none" stroke="#6e5640" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M54 52 l5 10 l5 -10 z" fill="#e3d4bd"/>
+          <rect x="10" y="148" width="200" height="22" rx="11" fill="#e3d4bd" stroke="#6e5640" stroke-width="6"/>
+          <rect x="88" y="148" width="44" height="8" rx="4" fill="#b99a75"/>
+        </svg>
+      </button>
+    </div>
+    <p class="hint">Psst, tap the laptop. Its eyes follow you, too.</p>
+  </section>
+
+  <section id="about">
+    <h2>A little about me</h2>
+    <div class="about">
+      <p>I'm a Social Media Manager and Designer currently pursuing a BS in Information Technology, passionate about combining creativity and digital systems.</p>
+      <p>I also do travel support, so I enjoy work that helps people and brands show up well online and get where they're going.</p>
+      <div class="facts">
+        <div class="fact"><strong>BSIT</strong><span>Jose Maria College of Davao City, 2025 to 2029</span></div>
+        <div class="fact"><strong>Canva and Figma</strong><span>my everyday design tools</span></div>
+        <div class="fact"><strong>AI champion</strong><span>ASEAN Future Challenge 2026</span></div>
+      </div>
+
+      <div class="award">
+        <button class="trophy" id="trophy" aria-label="Celebrate the award">🏆</button>
+        <div>
+          <h3>AI Track Champion and 2nd Overall, ASEAN Future Challenge 2026</h3>
+          <p class="meta">Universiti Utara Malaysia (UUM) and ASEAN Student Mobility Program 2026, Aug 2026</p>
+          <p>As part of Team AniAI, I helped develop AniAI, an AI-powered budgeting tool that supports farmers affected by global supply chain disruptions through accessible financial planning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>My flight log</h2>
+    <p class="sub">Tap a boarding pass to see more.</p>
+    <div class="passes">
+
+      <button class="pass" aria-expanded="false">
+        <span class="years">Jul 2026 to now</span>
+        <span class="title">Social Media Manager and Travel Support</span>
+        <span class="where">Travel by Courteney (self-employed, remote, Australia)</span>
+        <span class="toggle" aria-hidden="true">+</span>
+        <span class="stamp" aria-hidden="true">NOW BOARDING</span>
+        <span class="detail"><span class="inner"><span class="txt">Managing social media and giving travel support remotely. Tools I use: Canva, spreadsheets, VTO, ClickUp, and Microsoft workspace. <!-- EDIT ME: add what you post, grow, or handle --></span></span></span>
+      </button>
+
+      <button class="pass" aria-expanded="false">
+        <span class="years">Feb 2025 to now</span>
+        <span class="title">Social Media Manager and Designer</span>
+        <span class="where">Mkt Lab (part-time, remote, United Kingdom)</span>
+        <span class="toggle" aria-hidden="true">+</span>
+        <span class="stamp" aria-hidden="true">STILL FLYING</span>
+        <span class="detail"><span class="inner"><span class="txt">Designed social media graphics and marketing materials using Canva. Edited podcasts and reels using CapCut and Canva. Assisted with admin tasks, scheduling, and organizational support. Tools I use: Canva, CapCut, spreadsheets, and Google Chat.</span></span></span>
+      </button>
+
+      <button class="pass" aria-expanded="false">
+        <span class="years">Jun 2025</span>
+        <span class="title">Order Management Associate</span>
+        <span class="where">Freelance (remote)</span>
+        <span class="toggle" aria-hidden="true">+</span>
+        <span class="stamp" aria-hidden="true">LANDED</span>
+        <span class="detail"><span class="inner"><span class="txt">Processed customer orders using Malcove, CIN7, and spreadsheets. Updated customer and product information with attention to detail. Assisted with daily order management operations. Tools I use: CIN7, Malcove, and spreadsheets.</span></span></span>
+      </button>
+
+      <button class="pass" aria-expanded="false">
+        <span class="years">Jun 2022 to Jul 2022</span>
+        <span class="title">Product Lister</span>
+        <span class="where">Freelance (remote)</span>
+        <span class="toggle" aria-hidden="true">+</span>
+        <span class="stamp" aria-hidden="true">FIRST FLIGHT</span>
+        <span class="detail"><span class="inner"><span class="txt">Uploaded and managed furniture product listings using Shopify. Wrote product descriptions and organized product information. Edited product images and removed backgrounds using Adobe Photoshop. Tools I use: Adobe Photoshop, Shopify, and Google Sheets.</span></span></span>
+      </button>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>My school log</h2>
+    <p class="sub">Tap a pass to open it.</p>
+    <div class="passes">
+
+      <button class="pass" aria-expanded="false">
+        <span class="years">2025 to 2029</span>
+        <span class="title">BS in Information Technology</span>
+        <span class="where">Jose Maria College of Davao City</span>
+        <span class="toggle" aria-hidden="true">+</span>
+        <span class="stamp" aria-hidden="true">IN PROGRESS</span>
+        <span class="detail"><span class="inner"><span class="txt">Secretary of AITES (Alliance of Information Technology Education Students) Student Org, 2025 to 2026. Skills: Visual Studio and Figma. Joined the Figma and HTML/CSS Workshop and earned Best in Figma Design.</span></span></span>
+      </button>
+
+      <button class="pass" aria-expanded="false">
+        <span class="years">Aug 2023 to Feb 2025</span>
+        <span class="title">BS in Nursing</span>
+        <span class="where">Davao Medical School Foundation</span>
+        <span class="toggle" aria-hidden="true">+</span>
+        <span class="stamp" aria-hidden="true">EXPLORED</span>
+        <span class="detail"><span class="inner"><span class="txt">Studied nursing education and gained Basic Life Support (BLS) skills.</span></span></span>
+      </button>
+
+      <button class="pass" aria-expanded="false">
+        <span class="years">Aug 2021 to Jun 2023</span>
+        <span class="title">Senior High School, STEM</span>
+        <span class="where">Davao Doctors' College</span>
+        <span class="toggle" aria-hidden="true">+</span>
+        <span class="stamp" aria-hidden="true">TAKEOFF</span>
+        <span class="detail"><span class="inner"><span class="txt">Completed the Science, Technology, Engineering, and Mathematics strand.</span></span></span>
+      </button>
+
+    </div>
+  </section>
+
+  <section id="certificates">
+    <h2>My passport stamps</h2>
+    <p class="sub">Every certificate I've collected. Tap one to see what it's about.</p>
+    <div class="stamps" id="stamps">
+      <button class="cert" data-name="Networking Basics" data-meta="Cisco Networking Academy, Nov 2026" data-desc="Foundational knowledge of computer networking.">Networking Basics</button>
+      <button class="cert" data-name="Introduction to Digital Marketing" data-meta="TESDA, May 2026" data-desc="Foundational training in digital marketing, digital platforms, and core marketing concepts.">Digital Marketing</button>
+      <button class="cert" data-name="Data Analytics Fundamentals" data-meta="DataSense Analytics, May 2026" data-desc="Professional training in data analytics fundamentals, including data cleaning and data analysis.">Data Analytics</button>
+      <button class="cert" data-name="Best in Design (Figma Workshop)" data-meta="Jose Maria College, Sep 2025" data-desc="Recognized as Top 1 for outstanding creativity, innovation, and excellence in design during a Figma workshop activity.">Best in Design</button>
+      <button class="cert" data-name="IT Peer-to-Peer Workshop" data-meta="Jose Maria College, Sep 2025" data-desc="A workshop on collaboration, technical learning, and student engagement in information technology topics.">IT Peer-to-Peer</button>
+      <button class="cert" data-name="Figma and HTML/CSS Workshop" data-meta="Jose Maria College" data-desc="A hands-on workshop covering Figma design and HTML/CSS basics.">Figma and HTML/CSS</button>
+      <button class="cert" data-name="Adobe Photoshop Workshop 2025" data-meta="MNKYSEE Graphic Design Academy, Mar 2025" data-desc="Hands-on training in photo editing, image enhancement, background removal, and graphic design techniques.">Adobe Photoshop</button>
+      <button class="cert" data-name="Introduction to Visual Graphic Design" data-meta="TESDA, Feb 2025" data-desc="Foundational training in visual graphic design, including design principles, layout composition, and creative digital content creation.">Visual Graphic Design</button>
+    </div>
+    <div class="note" id="certNote" aria-live="polite">Pick a stamp to see the details.</div>
+  </section>
+
+  <section id="skills">
+    <h2>What I'm good at</h2>
+    <div class="chips" id="chips">
+      <button class="chip" data-note="I manage social media for clients in the UK and Australia.">Social media management</button>
+      <button class="chip" data-note="I use Canva in my social media roles to make content that looks polished.">Canva</button>
+      <button class="chip" data-note="I design in Figma and earned Best in Design at a school workshop.">Figma</button>
+      <button class="chip" data-note="I took a hands-on workshop covering photo editing, background removal, and image enhancement.">Adobe Photoshop</button>
+      <button class="chip" data-note="I edit podcasts and reels using CapCut and Canva.">Video editing</button>
+      <button class="chip" data-note="I upload and manage product listings, write descriptions, and edit product images in Shopify.">Shopify</button>
+      <button class="chip" data-note="I process orders in Malcove, CIN7, and spreadsheets, and keep customer and product details accurate.">Order management</button>
+      <button class="chip" data-note="I help with admin tasks, scheduling, and organizational support.">Administrative support</button>
+      <button class="chip" data-note="I use Google Sheets and spreadsheets to track orders, listings, and tasks.">Google Sheets</button>
+      <button class="chip" data-note="I use ClickUp to stay organized at Travel by Courteney.">ClickUp</button>
+      <button class="chip" data-note="I use VTO in my travel support work at Travel by Courteney.">VTO</button>
+      <button class="chip" data-note="I use Microsoft workspace and Google Chat to communicate and work with remote teams.">Remote team tools</button>
+      <button class="chip" data-note="I'm trained in design principles, layout, and creating digital content.">Visual design</button>
+      <button class="chip" data-note="I completed foundational digital marketing training with TESDA.">Digital marketing</button>
+      <button class="chip" data-note="I completed data analytics fundamentals, including data cleaning and analysis.">Data analytics</button>
+      <button class="chip" data-note="I joined a Figma and HTML/CSS workshop and use Visual Studio in my IT studies.">HTML/CSS and Visual Studio</button>
+      <button class="chip" data-note="I earned Cisco Networking Basics, so I understand how computer networks work.">Networking basics</button>
+      <button class="chip" data-note="I'm comfortable with AI. My team won the AI Track at ASEAN Future Challenge 2026 with AniAI.">AI tools</button>
+      <button class="chip" data-note="I handle travel support remotely for Travel by Courteney.">Travel support</button>
+    </div>
+    <div class="note" id="chipNote" aria-live="polite">Tap a skill to see how I use it.</div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-card">
+      <h2>Let's create something together</h2>
+      <p>Need a social media manager, a designer, or travel support? I'd love to hear from you.</p>
+      <div class="contact-links">
+        <!-- EDIT ME: replace with your real email -->
+        <button class="btn" id="copyEmail" data-email="biancaleonaaa@gmail.com">Copy my email</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/biancap0702a72a2/" target="_blank" rel="noopener">Find me on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Made with care by Bianca Puno</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // typing roles
+  const roles = ["IT Student", "Social Media Manager", "Designer", "Travel Support Specialist"];
+  const typed = document.getElementById("typed");
+  if (reduce) { typed.textContent = roles.join(", "); }
+  else {
+    let r = 0, i = 0, del = false;
+    (function tick() {
+      const word = roles[r];
+      typed.textContent = word.slice(0, i);
+      if (!del && i < word.length) { i++; setTimeout(tick, 70); }
+      else if (!del) { del = true; setTimeout(tick, 1400); }
+      else if (i > 0) { i--; setTimeout(tick, 35); }
+      else { del = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
+    })();
+  }
+
+  // plane follows scroll
+  const plane = document.getElementById("plane");
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    plane.style.left = ((max > 0 ? scrollY / max : 0) * 100) + "%";
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // mascot eyes follow pointer
+  const pupils = [document.getElementById("pupilL"), document.getElementById("pupilR")];
+  const base = [[88, 88], [132, 88]];
+  const svg = document.querySelector(".mascot svg");
+  addEventListener("pointermove", e => {
+    const b = svg.getBoundingClientRect();
+    const cx = b.left + b.width / 2, cy = b.top + b.height * 0.44;
+    const dx = e.clientX - cx, dy = e.clientY - cy;
+    const d = Math.hypot(dx, dy) || 1, k = Math.min(6, d / 30);
+    pupils.forEach((p, n) => {
+      p.setAttribute("cx", base[n][0] + (dx / d) * k);
+      p.setAttribute("cy", base[n][1] + (dy / d) * k);
+    });
+  });
+
+  // mascot messages
+  const msgs = [
+    "Hello, world!",
+    "Design first, then code.",
+    "Pixel perfect, always.",
+    "Ask me about Figma!",
+    "AniAI took 2nd overall!",
+    "Need a content plan? I'm in.",
+    "Canva is my happy place."
+  ];
+  const mascot = document.getElementById("mascot"), bubble = document.getElementById("bubble");
+  let m = 0, bt;
+  function say() {
+    m = (m + 1) % msgs.length;
+    bubble.textContent = msgs[m];
+    bubble.classList.add("show");
+    mascot.classList.remove("hop"); void mascot.offsetWidth; mascot.classList.add("hop");
+    clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove("show"), 3200);
+  }
+  mascot.addEventListener("click", say);
+  setTimeout(() => { bubble.classList.add("show"); bt = setTimeout(() => bubble.classList.remove("show"), 3000); }, 900);
+
+  // trophy
+  const trophy = document.getElementById("trophy");
+  trophy.addEventListener("click", () => {
+    trophy.classList.remove("spin"); void trophy.offsetWidth; trophy.classList.add("spin");
+    showToast("Congrats, champion!");
+  });
+
+  // passes
+  document.querySelectorAll(".pass").forEach(p => {
+    p.addEventListener("click", () => {
+      p.setAttribute("aria-expanded", String(p.getAttribute("aria-expanded") !== "true"));
+    });
+  });
+
+  // certificates
+  const certNote = document.getElementById("certNote");
+  document.querySelectorAll(".cert").forEach(c => {
+    c.addEventListener("click", () => {
+      document.querySelectorAll(".cert").forEach(x => x.classList.remove("on"));
+      c.classList.add("on");
+      certNote.innerHTML = "";
+      const b = document.createElement("b"); b.textContent = c.dataset.name;
+      certNote.append(b, document.createElement("br"), c.dataset.meta, document.createElement("br"), c.dataset.desc);
+    });
+  });
+
+  // skills
+  const chipNote = document.getElementById("chipNote");
+  document.querySelectorAll(".chip").forEach(c => {
+    c.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+      c.classList.add("on");
+      chipNote.textContent = c.dataset.note;
+    });
+  });
+
+  // copy email
+  const toast = document.getElementById("toast");
+  function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); }
+  document.getElementById("copyEmail").addEventListener("click", async e => {
+    const email = e.currentTarget.dataset.email;
+    try { await navigator.clipboard.writeText(email); showToast("Email copied!"); }
+    catch { showToast(email); }
+  });
+
+  // sparkles on click
+  if (!reduce) {
+    addEventListener("pointerdown", e => {
+      for (let n = 0; n < 6; n++) {
+        const s = document.createElement("span");
+        s.className = "spark"; s.textContent = "✦";
+        s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+        const a = Math.random() * Math.PI * 2, d = 24 + Math.random() * 36;
+        s.style.setProperty("--dx", Math.cos(a) * d + "px");
+        s.style.setProperty("--dy", Math.sin(a) * d + "px");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+      }
+    });
+  }
+</script>
+</body>
+</html>
